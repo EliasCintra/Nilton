@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abrir WhatsApp</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 14px; padding: 18px; }
+    button, a.btn {
+      display: inline-block; padding: 12px 16px; border-radius: 12px;
+      border: 0; background: #25D366; color: #fff; font-weight: 700; text-decoration: none;
+    }
+    input, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; }
+    .row { display: grid; gap: 12px; }
+    img { max-width: 220px; border: 1px solid #eee; border-radius: 12px; padding: 10px; background: #fff; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <img id="qr" alt="QR Code do WhatsApp" style="max-width: 100%; width: 500px; height: auto;" />
+  </div>
+
+  <script>
+    function buildQR() {
+      const phone = "556292848737";
+      const msg = "Olá, vi seu anúncio de conserto, quero saber mais informações.";
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(url)}`;
+      document.getElementById('qr').src = qrUrl;
+    }
+    buildQR();
+  </script>
+</body>
+</html>
